@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier un Produit</title>
+</head>
+<body>
+
+<h1>Modifier le Produit</h1>
+
+<form action="#" th:action="@{/update-product/{id}(id=${product.id})}" th:object="${product}" method="post">
+
+    <label>Nom :</label>
+    <input type="text" th:field="*{name}" placeholder="Nom du produit"/>
+    <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:red"></span>
+    <br><br>
+
+    <label>Prix :</label>
+    <input type="number" step="0.01" th:field="*{price}" placeholder="Prix"/>
+    <span th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color:red"></span>
+    <br><br>
+
+    <label>Description :</label>
+    <input type="text" th:field="*{description}" placeholder="Description"/>
+    <span th:if="${#fields.hasErrors('description')}" th:errors="*{description}" style="color:red"></span>
+    <br><br>
+
+    <input type="submit" value="Mettre à jour"/>
+</form>
+
+<br>
+<a href="/">Retour à la liste</a>
+
+</body>
+</html>
